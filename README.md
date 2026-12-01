@@ -1,5 +1,5 @@
 # 🕹️ ARCADE 1987 — CTF
-
+J'ai le plaisir de vous convier a une soirer arcade hore du temp veuiller rejoindre en web a https://vbenji23.github.io/arcade-1987-ctf/ sinon vous pouver le faire en serveur local
 > *Paris, 1987. La salle d'arcade « Le Néon » ferme ce soir pour toujours. Celui qui videra toutes les bornes repartira avec le code du coffre.*
 
 **ARCADE 1987** est un CTF pédagogique jouable entièrement dans le navigateur. Chaque borne de la salle est un défi de **reverse engineering**, **crypto**, **triche côté client**, **stéganographie** ou **encodage**. Aucun serveur à attaquer : tout se passe avec les outils de développement (F12).
