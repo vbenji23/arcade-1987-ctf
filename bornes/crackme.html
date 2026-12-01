@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRACKME-87 — ARCADE 1987</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="../index.html">◀ SALLE</a><span class="credits" data-hud>SCORE 00000</span></div>
+  <h1 style="font-size:26px">CRACKME-87</h1>
+  <p class="tagline">BORNE N°3 — 150 PTS — REVERSE</p>
+
+  <div class="panel">
+    <p>Cette borne est verrouillée par un mot de passe que seul Kessler connaissait. La vérification est faite dans le script <code>crackme.js</code>… mais il a été « protégé ».</p>
+    <p class="muted">Le mot de passe sert aussi de clé pour déchiffrer le flag : impossible de contourner la vérification, il faut vraiment le retrouver.</p>
+  </div>
+
+  <div class="panel cyan">
+    <div class="row">
+      <input id="pw" placeholder="MOT DE PASSE" style="flex:1;min-width:220px" autocomplete="off" spellcheck="false">
+      <button id="go">DÉVERROUILLER</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="flagbox" id="flag"></div>
+  </div>
+
+  <div class="row"><button class="ghost" data-hint="h1">INDICE 1</button><button class="ghost" data-hint="h2">INDICE 2</button></div>
+  <p class="hint" id="h1">Ouvre <code>crackme.js</code> (onglet Sources / Débogueur). Les noms bizarres en <code>_0x…</code> ne sont qu'un camouflage : renomme-les dans ta tête.</p>
+  <p class="hint" id="h2">La condition est de la forme <code>(code_caractère XOR k) + i × m == table[i]</code>. Inverse l'opération : <code>code = (table[i] − i × m) XOR k</code>.</p>
+</div>
+<script src="../assets/common.js"></script>
+<script src="crackme.js"></script>
+<script>
+  document.getElementById('go').onclick = () => {
+    const p = document.getElementById('pw').value;
+    const m = document.getElementById('msg');
+    if (_0x5e1a(p)) {
+      m.className = 'msg ok'; m.textContent = 'ACCÈS AUTORISÉ';
+      ARCADE.reveal(document.getElementById('flag'), ARCADE.xorHex('0f61730f1b0129504679304a23006f3c6c326141477e375c', p));
+    } else {
+      m.className = 'msg ko'; m.textContent = 'ACCÈS REFUSÉ';
+    }
+  };
+</script>
+</body>
+</html>

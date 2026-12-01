@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARTOUCHE ROM — ARCADE 1987</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="../index.html">◀ SALLE</a><span class="credits" data-hud>SCORE 00000</span></div>
+  <h1 style="font-size:24px">CARTOUCHE ROM</h1>
+  <p class="tagline">BORNE N°6 — 150 PTS — STÉGANOGRAPHIE</p>
+
+  <div class="panel">
+    <p>Dans le tiroir de Kessler, une étiquette de cartouche numérisée. Au dos, griffonné au feutre :</p>
+    <p class="pixel" style="font-size:11px;color:var(--yellow)">« Les bits de poids faible ne mentent jamais. Commence par le rouge. »</p>
+    <p class="muted">Le flag ne s'affiche pas ici : rapporte-le au <a href="../scores.html">comptoir des tickets</a>.</p>
+  </div>
+
+  <div class="panel cyan center">
+    <img src="cartouche.png" alt="Étiquette de cartouche pixel art" width="256" height="256" style="image-rendering:pixelated;border:3px solid var(--green);max-width:100%">
+    <div class="row" style="justify-content:center"><a href="cartouche.png" download><button>TÉLÉCHARGER LA CARTOUCHE</button></a></div>
+  </div>
+
+  <div class="row"><button class="ghost" data-hint="h1">INDICE 1</button><button class="ghost" data-hint="h2">INDICE 2</button></div>
+  <p class="hint" id="h1">Méfie-toi des métadonnées du PNG (<code>exiftool</code>, <code>strings</code>) : tout ce qui brille n'est pas un flag.</p>
+  <p class="hint" id="h2">Prends le bit de poids faible du canal <b>rouge</b> de chaque pixel, ligne par ligne, et regroupe-les par 8 (bit de poids fort en premier). <code>zsteg cartouche.png</code> ou quelques lignes de Python avec Pillow suffisent.</p>
+</div>
+<script src="../assets/common.js"></script>
+</body>
+</html>

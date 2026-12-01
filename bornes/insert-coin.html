@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INSERT COIN — ARCADE 1987</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- TODO (Kessler) : retirer le mode debug du monnayeur. Les crédits sont gardés dans le stockage local du navigateur, n'importe qui peut les modifier ! -->
+<div class="wrap">
+  <div class="topbar"><a href="../index.html">◀ SALLE</a><span class="credits" data-hud>SCORE 00000</span></div>
+  <h1 style="font-size:26px">INSERT COIN</h1>
+  <p class="tagline">BORNE N°1 — 50 PTS — WEB</p>
+
+  <div class="panel">
+    <p>La première borne de la salle. Le monnayeur est bloqué : impossible d'y glisser une pièce. Pourtant, la borne compte toujours les crédits…</p>
+  </div>
+
+  <div class="panel cyan center">
+    <p class="pixel" style="font-size:22px;color:var(--yellow)">CREDIT <span id="cr">00</span></p>
+    <div class="row" style="justify-content:center">
+      <button id="coin">INSÉRER UNE PIÈCE</button>
+      <button id="play">PRESS START</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="flagbox" id="flag"></div>
+  </div>
+
+  <div class="row"><button class="ghost" data-hint="h1">INDICE</button></div>
+  <p class="hint" id="h1">Ouvre les outils de développement (F12), onglet « Application » (Chrome) ou « Stockage » (Firefox). Regarde le stockage local de cette page.</p>
+</div>
+<script src="../assets/common.js"></script>
+<script>
+  function credits() {
+    let v = 0;
+    try { v = parseInt(localStorage.getItem('arcade_credits') || '0', 10); } catch (e) {}
+    return isNaN(v) ? 0 : v;
+  }
+  try { if (localStorage.getItem('arcade_credits') === null) localStorage.setItem('arcade_credits', '0'); } catch (e) {}
+  function show() { document.getElementById('cr').textContent = String(credits()).padStart(2, '0'); }
+  show();
+
+  const msg = document.getElementById('msg');
+  document.getElementById('coin').onclick = () => {
+    msg.className = 'msg ko';
+    msg.textContent = '*CLONK* LA PIÈCE RETOMBE. MONNAYEUR BLOQUÉ.';
+  };
+  document.getElementById('play').onclick = () => {
+    show();
+    if (credits() > 0) {
+      msg.className = 'msg ok';
+      msg.textContent = 'PLAYER 1 READY!';
+      ARCADE.reveal(document.getElementById('flag'), ARCADE.xorHex('2c3d2d2f253c1e441c1e5c1c1a3e1a55441c321b5e3102490b0143031a5d13', 'monnayeur'));
+    } else {
+      msg.className = 'msg ko';
+      msg.textContent = 'PAS DE CRÉDIT. INSERT COIN.';
+    }
+  };
+</script>
+</body>
+</html>

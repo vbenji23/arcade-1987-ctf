@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MAINTENANCE — ARCADE 1987</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="../index.html">◀ SALLE</a><span class="credits" data-hud>SCORE 00000</span></div>
+  <h1 style="font-size:24px;color:var(--red);text-shadow:0 0 12px var(--red)">MAINTENANCE</h1>
+  <p class="tagline">BORNE CACHÉE — 150 PTS — ENCODAGE</p>
+
+  <div class="panel" style="border-color:var(--red)">
+    <p>Bravo, tu as trouvé l'accès technicien. Sur l'écran, le journal de bord de Kessler :</p>
+    <pre class="code">[1987-06-12] Carte mère de la borne 3 changée.
+[1987-06-30] Sauvegardé le code du coffre secondaire.
+             Pour pas qu'on le lise par-dessus mon épaule,
+             je l'ai passé dans ma « moulinette » maison :
+               1. César avec un décalage de 13 (les lettres seulement)
+               2. Miroir (lu de droite à gauche)
+               3. Hexadécimal
+               4. Base64
+[1987-07-01] Résultat :
+
+N2Q2NTMzNjc2NjM0N2E1ZjMzNzEzMDcwNWYzMTdhMzQ2MTMwNzg3YjUyNTE0ZTUwNDU0ZQ==</pre>
+    <p class="muted">Le flag est à rapporter au <a href="../scores.html">comptoir des tickets</a>.</p>
+  </div>
+
+  <div class="row"><button class="ghost" data-hint="h1">INDICE</button></div>
+  <p class="hint" id="h1">Pour décoder, applique les opérations dans l'ordre inverse : Base64 → hexadécimal → miroir → ROT13. CyberChef enchaîne tout ça très bien (From Base64, From Hex, Reverse, ROT13).</p>
+</div>
+<script src="../assets/common.js"></script>
+</body>
+</html>

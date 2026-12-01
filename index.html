@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCADE 1987 — CTF</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="credits" data-hud>SCORE 00000</span>
+    <a href="scores.html">🎟 COMPTOIR DES TICKETS</a>
+  </div>
+
+  <h1>ARCADE 1987</h1>
+  <p class="tagline"><span class="blink">INSERT COIN</span> — CAPTURE THE FLAG</p>
+
+  <div class="panel">
+    <p><b style="color:var(--yellow)">Paris, 1987.</b> La salle d'arcade « Le Néon » ferme ce soir pour toujours. Le vieux propriétaire, Monsieur Kessler, a laissé un message : <i>« Celui qui videra toutes mes bornes repartira avec le code du coffre. »</i></p>
+    <p>Chaque borne cache un flag au format <code>ARCADE{...}</code>. Certains apparaissent directement dans la borne, d'autres sont à apporter au <a href="scores.html">comptoir des tickets</a>.</p>
+    <p class="muted">Tes armes : les outils de développement du navigateur (F12), un peu de logique, et CyberChef si besoin. Tout se joue dans le navigateur, aucun serveur à attaquer.</p>
+    <div class="progressbar"><div id="bar"></div></div>
+    <div class="pixel" style="font-size:10px" id="progress"></div>
+  </div>
+
+  <h2>▶ LA SALLE</h2>
+  <div class="floor" id="floor"></div>
+
+  <footer>
+    © 1987 Le Néon — Projet CTF pédagogique. Toutes les failles sont volontaires.<br>
+    <span class="muted">Les vieux joueurs connaissent un certain code…</span>
+  </footer>
+</div>
+
+<script src="assets/common.js"></script>
+<script>
+  const floor = document.getElementById('floor');
+  const solved = ARCADE.load();
+  let unlocked = false;
+  try { unlocked = localStorage.getItem('arcade1987_tech') === '1'; } catch (e) {}
+
+  function render() {
+    floor.innerHTML = '';
+    for (const c of ARCADE.CHALLENGES) {
+      const broken = c.hidden && !unlocked;
+      const a = document.createElement('a');
+      a.className = 'cabinet' + (solved.includes(c.id) ? ' solved' : '') + (broken ? ' broken' : '');
+      if (broken) {
+        a.href = '#';
+        a.onclick = e => { e.preventDefault(); alert('HORS SERVICE.\nAccès technicien uniquement.'); };
+        a.innerHTML = '<div class="screen">HORS<br>SERVICE</div><div class="name">??????</div>' +
+          '<div class="meta"><span class="tag enc">???</span><span>??? pts</span></div><div class="desc">Code de maintenance requis.</div>';
+      } else {
+        a.href = c.url;
+        a.innerHTML = '<div class="screen">' + c.icon + '</div><div class="name">' + c.name + '</div>' +
+          '<div class="meta"><span class="tag ' + c.cat + '">' + c.label + '</span><span>' + c.pts + ' pts</span></div>' +
+          '<div class="desc">' + c.desc + '</div>';
+      }
+      floor.appendChild(a);
+    }
+    const n = solved.length, t = ARCADE.CHALLENGES.length;
+    document.getElementById('bar').style.width = (n / t * 100) + '%';
+    document.getElementById('progress').textContent = n + ' / ' + t + ' BORNES VIDÉES — ' + ARCADE.score() + ' / ' + ARCADE.total() + ' PTS';
+  }
+  render();
+
+  // ↑ ↑ ↓ ↓ ← → ← → B A
+  const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let pos = 0;
+  document.addEventListener('keydown', e => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    pos = (k === seq[pos]) ? pos + 1 : (k === seq[0] ? 1 : 0);
+    if (pos === seq.length) {
+      pos = 0;
+      try { localStorage.setItem('arcade1987_tech', '1'); } catch (err) {}
+      unlocked = true;
+      render();
+      alert('*** MODE TECHNICIEN ACTIVÉ ***\nLa borne de maintenance est accessible.');
+    }
+  });
+</script>
+</body>
+</html>

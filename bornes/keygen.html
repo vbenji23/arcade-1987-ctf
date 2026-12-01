@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOSS FINAL — ARCADE 1987</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="../index.html">◀ SALLE</a><span class="credits" data-hud>SCORE 00000</span></div>
+  <h1 style="font-size:26px">☠ BOSS FINAL ☠</h1>
+  <p class="tagline">BORNE N°8 — 300 PTS — REVERSE / KEYGEN</p>
+
+  <div class="panel">
+    <p>La dernière borne tourne sous <b>ARCADE-OS</b>, protégé par une licence liée à un nom. La licence officielle est enregistrée au nom de <b style="color:var(--yellow)">BOSS</b>… mais la clé a été perdue.</p>
+    <p>Ta mission : comprendre l'algorithme de <code>license.js</code> et générer la clé valide pour <b>BOSS</b>. Écrire ton propre <i>keygen</i> (en Python ou JS) est la voie royale.</p>
+    <p class="muted">La clé de licence sert de clé de déchiffrement du flag.</p>
+  </div>
+
+  <div class="panel cyan">
+    <div class="row"><label class="pixel" style="font-size:10px;width:110px">NOM</label><input id="name" placeholder="BOSS" style="flex:1;text-transform:uppercase" autocomplete="off"></div>
+    <div class="row"><label class="pixel" style="font-size:10px;width:110px">LICENCE</label><input id="key" placeholder="XXXX-XXXX-XXXX-XXXX" style="flex:1;text-transform:uppercase" autocomplete="off" spellcheck="false"></div>
+    <div class="row"><button id="go">ACTIVER</button></div>
+    <div class="msg" id="msg"></div>
+    <div class="flagbox" id="flag"></div>
+  </div>
+
+  <div class="row"><button class="ghost" data-hint="h1">INDICE 1</button><button class="ghost" data-hint="h2">INDICE 2</button></div>
+  <p class="hint" id="h1">Commence par « nettoyer » <code>license.js</code> : remplace les chaînes en <code>\x..</code> par leur valeur et renomme les variables. Tu peux aussi poser un point d'arrêt et observer les valeurs.</p>
+  <p class="hint" id="h2">L'algorithme : un hash 16 bits initialisé à 0x1987 est mélangé avec chaque lettre du nom, puis 4 blocs de 4 caractères hexa sont dérivés de ce hash. Reproduis-le pour le nom BOSS.</p>
+</div>
+<script src="../assets/common.js"></script>
+<script src="license.js"></script>
+<script>
+  document.getElementById('go').onclick = () => {
+    const n = document.getElementById('name').value.trim().toUpperCase();
+    const k = document.getElementById('key').value.trim().toUpperCase();
+    const m = document.getElementById('msg');
+    const r = LICENSE.verify(n, k);
+    if (!r) { m.className = 'msg ko'; m.textContent = '✘ LICENCE REFUSÉE'; return; }
+    if (n !== 'BOSS') { m.className = 'msg ok'; m.textContent = '✔ Licence valide pour ' + n + '… mais le BOSS n\'accepte que SA licence.'; return; }
+    m.className = 'msg ok'; m.textContent = '✔ ARCADE-OS ACTIVÉ. LE BOSS EST VAINCU !';
+    ARCADE.reveal(document.getElementById('flag'), ARCADE.xorHex('75110705697d3f52715450722b674f05354a1950702277194c775d3f', k));
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comptoir des tickets — ARCADE 1987</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="index.html">◀ SALLE</a><span class="credits" data-hud>SCORE 00000</span></div>
+  <h1 style="font-size:28px">COMPTOIR</h1>
+  <p class="tagline">ÉCHANGE TES FLAGS CONTRE DES TICKETS</p>
+
+  <div class="panel cyan">
+    <div class="row">
+      <input id="flag" placeholder="ARCADE{...}" style="flex:1;min-width:240px" autocomplete="off" spellcheck="false">
+      <button id="go">VALIDER</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="panel">
+    <table>
+      <thead><tr><th>BORNE</th><th>CATÉGORIE</th><th>POINTS</th><th>ÉTAT</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+    <p class="pixel center" style="font-size:12px;margin-top:18px" id="total"></p>
+    <p class="pixel center" style="font-size:11px;color:var(--yellow)" id="rank"></p>
+  </div>
+
+  <div class="panel" id="vault" style="display:none;border-color:var(--yellow)">
+    <h2 style="color:var(--yellow)">🏆 LE COFFRE DE KESSLER</h2>
+    <p>Toutes les bornes sont vidées. Le coffre s'ouvre en grinçant… À l'intérieur, une vieille carte perforée : <b>« Merci d'avoir joué. La salle t'appartient. »</b></p>
+  </div>
+
+  <div class="center"><button class="ghost" id="reset">RÉINITIALISER LA PARTIE</button></div>
+</div>
+
+<script src="assets/common.js"></script>
+<script>
+  const RANKS = [[0, 'RANG : JOUEUR DU DIMANCHE'], [300, 'RANG : HABITUÉ DU NÉON'], [700, 'RANG : CHASSEUR DE HIGH-SCORE'], [1100, 'RANG : GLITCHEUR'], [1300, 'RANG : LÉGENDE DE L\'ARCADE']];
+  function render() {
+    const s = ARCADE.load();
+    document.getElementById('list').innerHTML = ARCADE.CHALLENGES.map(c => {
+      const ok = s.includes(c.id);
+      const hide = c.hidden && !ok;
+      return '<tr><td class="pixel" style="font-size:10px">' + (hide ? '??????' : c.name) + '</td><td><span class="tag ' + c.cat + '">' + (hide ? '???' : c.label) + '</span></td><td>' + c.pts +
+        '</td><td style="color:' + (ok ? 'var(--green)' : 'var(--muted)') + '">' + (ok ? '✔ VIDÉE' : '—') + '</td></tr>';
+    }).join('');
+    const sc = ARCADE.score();
+    document.getElementById('total').textContent = 'TOTAL : ' + sc + ' / ' + ARCADE.total() + ' PTS';
+    document.getElementById('rank').textContent = RANKS.filter(r => sc >= r[0]).pop()[1];
+    document.getElementById('vault').style.display = s.length === ARCADE.CHALLENGES.length ? 'block' : 'none';
+    ARCADE.hud();
+  }
+  async function go() {
+    const m = document.getElementById('msg');
+    const v = document.getElementById('flag').value.trim();
+    if (!v) return;
+    const c = await ARCADE.submit(v);
+    if (c) { m.className = 'msg ok'; m.textContent = '✔ TICKET ACCEPTÉ : ' + c.name + ' (+' + c.pts + ' PTS)'; document.getElementById('flag').value = ''; }
+    else { m.className = 'msg ko'; m.textContent = '✘ TICKET REFUSÉ. Vérifie le format ARCADE{...}'; }
+    render();
+  }
+  document.getElementById('go').onclick = go;
+  document.getElementById('flag').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  document.getElementById('reset').onclick = () => {
+    if (confirm('Effacer toute ta progression ?')) {
+      ARCADE.reset();
+      try { localStorage.removeItem('arcade1987_tech'); localStorage.removeItem('arcade_credits'); } catch (e) {}
+      render();
+    }
+  };
+  render();
+</script>
+</body>
+</html>
